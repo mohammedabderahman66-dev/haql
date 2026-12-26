@@ -1,32 +1,37 @@
 <!doctype html><html lang="ar" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
 <meta name="theme-color" content="#123c36"><title>حقل</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
-<style>
-:root{--bg:#eef4f1;--card:#fff;--ink:#10211e;--line:#b9ccc5;--main:#123c36;--on:#fff;--gold:#a86f0c}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1614;--card:#142320;--ink:#e6f0ec;--line:#31463f;--main:#5fd0b4;--on:#06201a;--gold:#f0b64a}}
-*{box-sizing:border-box}body{margin:0 auto;max-width:34rem;padding:1rem;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui}
-h1{margin:0;color:var(--main)}h2{font-size:1rem;margin:1.2rem 0 .4rem}
-button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem}
-button{cursor:pointer}.p{background:var(--main);color:var(--on);border-color:var(--main)}
-textarea,select,input{width:100%}textarea{min-height:6rem}.row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
-#key{direction:ltr;word-break:break-all;font-family:monospace;color:var(--gold);margin:.4rem 0}
-[hidden]{display:none!important}:focus-visible{outline:3px solid var(--gold)}
-</style></head><body>
-<h1>حقل</h1><p>رسائلك تُشفَّر على هاتفك فقط.</p>
-<div class="row"><button class="p" id="new">حقل جديد</button><button id="join">انضمام بمفتاح</button></div>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<svg hidden><defs>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8-1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6M9 12h6m-6 4h4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+</defs></svg>
+<header><img src="icon-192.png" alt="" width="44" height="44"><div><h1>حقل</h1><p>التشفير يتم على هاتفك فقط</p></div>
+<button id="join"><svg><use href="#i-key"/></svg>انضمام</button></header>
+<nav id="chips" aria-label="الحقول"></nav>
+<section id="empty"><svg><use href="#i-lock"/></svg><h2>لا يوجد حقل بعد</h2><p>أنشئ حقلاً جديداً، أو انضم بمفتاح وصلك.</p><button class="p" id="first"><svg><use href="#i-plus"/></svg>حقل جديد</button></section>
 <main id="box" hidden>
-<select id="list" aria-label="الحقل"></select>
-<div id="key" hidden></div>
-<div class="row"><button id="copyKey">نسخ المفتاح</button><button id="show">إظهار المفتاح</button><button id="del">حذف الحقل</button></div>
-<h2>اكتب رسالتك</h2><textarea id="plain" aria-label="الرسالة"></textarea>
-<h2>النص المشفر</h2><textarea id="enc" readonly dir="ltr" aria-label="النص المشفر"></textarea>
-<button class="p" id="copyEnc">نسخ النص المشفر</button>
-<h2>فك تشفير رسالة وصلتك</h2><textarea id="cipher" dir="ltr" placeholder="الصق النص المشفر هنا" aria-label="رسالة مشفرة"></textarea>
-<textarea id="out" readonly aria-label="النص الأصلي"></textarea>
-</main>
-<h2>النسخ الاحتياطي</h2><div class="row"><button id="backup">نسخ كل المفاتيح</button><button id="restore">استعادة</button></div>
-<p><small>النسخة الاحتياطية تفتح كل رسائلك، فاحفظها في مكان خاص.</small></p>
-<p id="msg" role="status"></p>
+<div class="bar"><button id="copyKey"><svg><use href="#i-copy"/></svg>نسخ المفتاح</button><button id="shareKey"><svg><use href="#i-send"/></svg>مشاركة</button><button id="del" class="danger" aria-label="حذف الحقل"><svg><use href="#i-trash"/></svg></button></div>
+<div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true"><svg><use href="#i-lock"/></svg>تشفير</button><button role="tab" id="t2" aria-selected="false"><svg><use href="#i-open"/></svg>فك التشفير</button></div>
+<div id="p1" class="panel">
+<textarea id="plain" placeholder="اكتب رسالتك هنا" aria-label="رسالتك"></textarea>
+<output id="enc" dir="ltr" data-empty="يظهر النص المشفر هنا"></output>
+<div class="bar"><button class="p" id="copyEnc"><svg><use href="#i-copy"/></svg>نسخ</button><button id="shareEnc"><svg><use href="#i-send"/></svg>إرسال</button></div>
+</div>
+<div id="p2" class="panel" hidden>
+<textarea id="cipher" dir="auto" placeholder="الصق الرسالة المشفرة هنا" aria-label="الرسالة المشفرة"></textarea>
+<button id="paste"><svg><use href="#i-paste"/></svg>لصق من الحافظة</button>
+<output id="out" data-empty="يظهر النص الأصلي هنا"></output>
+<button class="p" id="copyOut"><svg><use href="#i-copy"/></svg>نسخ النص</button>
+</div></main>
+<dialog id="dlg"><form method="dialog"><h2 id="dt"></h2><p id="dp"></p><input id="f1" placeholder="اسم الحقل" aria-label="اسم الحقل"><input id="f2" dir="ltr" placeholder="المفتاح" aria-label="المفتاح">
+<div class="bar"><button class="p" value="ok" id="ok"></button><button value="no">إلغاء</button></div></form></dialog>
+<div id="toast" role="status"></div>
 <script src="crypto.js"></script><script src="app.js"></script></body></html>
