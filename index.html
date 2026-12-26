@@ -1,0 +1,32 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<meta name="theme-color" content="#123c36"><title>حقل</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#eef4f1;--card:#fff;--ink:#10211e;--line:#b9ccc5;--main:#123c36;--on:#fff;--gold:#a86f0c}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1614;--card:#142320;--ink:#e6f0ec;--line:#31463f;--main:#5fd0b4;--on:#06201a;--gold:#f0b64a}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:34rem;padding:1rem;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui}
+h1{margin:0;color:var(--main)}h2{font-size:1rem;margin:1.2rem 0 .4rem}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem}
+button{cursor:pointer}.p{background:var(--main);color:var(--on);border-color:var(--main)}
+textarea,select,input{width:100%}textarea{min-height:6rem}.row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+#key{direction:ltr;word-break:break-all;font-family:monospace;color:var(--gold);margin:.4rem 0}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--gold)}
+</style></head><body>
+<h1>حقل</h1><p>رسائلك تُشفَّر على هاتفك فقط.</p>
+<div class="row"><button class="p" id="new">حقل جديد</button><button id="join">انضمام بمفتاح</button></div>
+<main id="box" hidden>
+<select id="list" aria-label="الحقل"></select>
+<div id="key" hidden></div>
+<div class="row"><button id="copyKey">نسخ المفتاح</button><button id="show">إظهار المفتاح</button><button id="del">حذف الحقل</button></div>
+<h2>اكتب رسالتك</h2><textarea id="plain" aria-label="الرسالة"></textarea>
+<h2>النص المشفر</h2><textarea id="enc" readonly dir="ltr" aria-label="النص المشفر"></textarea>
+<button class="p" id="copyEnc">نسخ النص المشفر</button>
+<h2>فك تشفير رسالة وصلتك</h2><textarea id="cipher" dir="ltr" placeholder="الصق النص المشفر هنا" aria-label="رسالة مشفرة"></textarea>
+<textarea id="out" readonly aria-label="النص الأصلي"></textarea>
+</main>
+<h2>النسخ الاحتياطي</h2><div class="row"><button id="backup">نسخ كل المفاتيح</button><button id="restore">استعادة</button></div>
+<p><small>النسخة الاحتياطية تفتح كل رسائلك، فاحفظها في مكان خاص.</small></p>
+<p id="msg" role="status"></p>
+<script src="crypto.js"></script><script src="app.js"></script></body></html>
